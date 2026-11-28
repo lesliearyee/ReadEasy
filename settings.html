@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Easy - Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="library-body">
+
+    <main class="settings-container">
+
+        <h1>📖 Read Easy</h1>
+
+        <button onclick="location.href='library.html'">
+            ← Back to Library
+        </button>
+
+        <h2>Reading Settings</h2>
+
+        <section class="settings-card">
+
+            <label for="fontPreference">Default Text Size</label>
+
+            <select id="fontPreference">
+                <option value="18">Small</option>
+                <option value="22" selected>Medium</option>
+                <option value="28">Large</option>
+                <option value="36">Extra Large</option>
+            </select>
+
+            <label for="themePreference">Reading Theme</label>
+
+            <select id="themePreference">
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+            </select>
+
+            <h2>Reading Preview</h2>
+
+            <div id="settingsPreview">
+                Reading should be simple, comfortable,
+                and accessible to everyone.
+            </div>
+
+            <button id="saveSettings">
+                Save Settings
+            </button>
+
+            <button id="resetSettings" class="guest-button">
+                Reset to Default
+            </button>
+
+            <p id="settingsMessage" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

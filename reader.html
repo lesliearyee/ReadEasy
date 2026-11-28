@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Easy - Reader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reader-body">
+
+    <main class="reader-container">
+
+        <header>
+            <h1>📖 Read Easy</h1>
+        </header>
+
+        <button onclick="location.href='library.html'">
+            ← Back to Library
+        </button>
+
+        <h2 id="bookTitle">Book Title</h2>
+        <p id="bookAuthor"></p>
+
+        <div class="reader-toolbar">
+
+            <button id="decreaseFont" aria-label="Decrease text size">
+                A−
+            </button>
+
+            <button id="increaseFont" aria-label="Increase text size">
+                A+
+            </button>
+
+            <button id="darkMode" aria-pressed="false">
+                Dark Mode
+            </button>
+
+            <button id="bookmark">
+                Save Progress
+            </button>
+
+        </div>
+
+        <article class="reading-area">
+
+            <h2 id="chapterTitle">Chapter 1</h2>
+
+            <div id="bookContent"></div>
+
+        </article>
+
+        <div class="page-navigation">
+
+            <button id="previousPage">
+                ← Previous
+            </button>
+
+            <span id="pageNumber" aria-live="polite">Page 1</span>
+
+            <button id="nextPage">
+                Next →
+            </button>
+
+        </div>
+
+        <p id="readerMessage" role="status"></p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

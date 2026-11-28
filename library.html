@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Easy - My Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="library-body">
+
+    <main class="library-container">
+
+        <header>
+            <h1>📖 Read Easy</h1>
+            <p>Welcome to your library</p>
+        </header>
+
+        <nav class="navigation">
+            <button onclick="location.href='settings.html'">
+    Settings
+</button>
+            <button>Settings</button>
+            <button onclick="location.href='index.html'">
+                Sign Out
+            </button>
+        </nav>
+
+        <h2>My Library</h2>
+
+        <label for="search">Find a book</label>
+        <input type="search" id="search"
+               placeholder="Search for a book...">
+<p id="noResults" role="status" hidden>
+    No books found. Please try another search.
+</p>
+        <div class="book-grid">
+
+            <article class="book-card">
+                <div class="book-cover">📘</div>
+                <h2>Alice in Wonderland</h2>
+                <p>Lewis Carroll</p>
+                <button>Read Book</button>
+            </article>
+
+            <article class="book-card">
+                <div class="book-cover">📕</div>
+                <h2>The Secret Garden</h2>
+                <p>Frances Hodgson Burnett</p>
+                <button>Read Book</button>
+            </article>
+
+            <article class="book-card">
+                <div class="book-cover">📗</div>
+                <h2>Treasure Island</h2>
+                <p>Robert Louis Stevenson</p>
+                <button>Read Book</button>
+            </article>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
