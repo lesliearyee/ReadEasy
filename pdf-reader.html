@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Easy - PDF Reader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="reader-body">
+
+    <main class="pdf-reader-container">
+
+        <h1>📖 Read Easy</h1>
+
+        <button onclick="location.href='library.html'">
+            ← Back to Library
+        </button>
+
+        <h2 id="pdfTitle">PDF Reader</h2>
+
+        <div class="reader-toolbar">
+
+            <button id="zoomOut">− Zoom Out</button>
+
+            <button id="zoomIn">+ Zoom In</button>
+
+            <button id="pdfDarkMode" aria-pressed="false">
+                Dark Mode
+            </button>
+
+            <button id="savePdfProgress">
+                Save Progress
+            </button>
+
+        </div>
+
+        <div class="pdf-viewer">
+
+            <canvas id="pdfCanvas" aria-label="PDF page"></canvas>
+
+        </div>
+
+        <div class="page-navigation">
+
+            <button id="pdfPrevious">← Previous</button>
+
+            <span id="pdfPageNumber" aria-live="polite">
+                Loading...
+            </span>
+
+            <button id="pdfNext">Next →</button>
+
+        </div>
+
+        <p id="pdfReaderMessage" role="status"></p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script type="module" src="pdf-reader.js"></script>
+
+</body>
+</html>

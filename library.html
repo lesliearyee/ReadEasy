@@ -63,6 +63,29 @@
 
         </div>
 
+<!-- My PDF Library -->
+
+<section class="pdf-section">
+
+    <h2>My PDFs</h2>
+
+    <p>Add your own PDF books, documents, and study materials.</p>
+
+    <input type="file"
+           id="pdfUpload"
+           accept=".pdf,application/pdf"
+           hidden>
+
+    <button id="addPdfButton">
+        + Add PDF
+    </button>
+
+    <p id="pdfMessage" role="status"></p>
+
+    <div id="pdfList"></div>
+
+</section>
+
     </main>
 
     <script src="script.js"></script>

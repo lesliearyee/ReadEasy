@@ -266,3 +266,199 @@ if (searchInput) {
             visibleBooks.length > 0;
     });
 }
+
+/* PDF Library Database */
+
+function openPdfDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open("ReadEasyPDFs", 1);
+
+        request.onupgradeneeded = function() {
+            const db = request.result;
+
+            if (!db.objectStoreNames.contains("pdfs")) {
+                db.createObjectStore("pdfs", {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+/* Save PDF */
+
+async function savePdf(file) {
+    const db = await openPdfDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction("pdfs", "readwrite");
+
+        transaction.objectStore("pdfs").add({
+            name: file.name,
+            file: file,
+            size: file.size,
+            date: new Date().toISOString()
+        });
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+/* Retrieve PDFs */
+
+async function getPdfs() {
+    const db = await openPdfDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction("pdfs", "readonly");
+        const request = transaction.objectStore("pdfs").getAll();
+
+        request.onsuccess = () => {
+            db.close();
+            resolve(request.result);
+        };
+
+        request.onerror = () => {
+            db.close();
+            reject(request.error);
+        };
+    });
+}
+
+/* Remove PDF */
+
+async function removePdf(id) {
+    const db = await openPdfDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction("pdfs", "readwrite");
+
+        transaction.objectStore("pdfs").delete(id);
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+/* PDF Library Interface */
+
+const pdfUpload = document.getElementById("pdfUpload");
+const addPdfButton = document.getElementById("addPdfButton");
+const pdfList = document.getElementById("pdfList");
+const pdfMessage = document.getElementById("pdfMessage");
+
+if (pdfUpload && addPdfButton && pdfList) {
+
+    addPdfButton.addEventListener("click", function() {
+        pdfUpload.click();
+    });
+
+    pdfUpload.addEventListener("change", async function() {
+
+        const file = pdfUpload.files[0];
+
+        if (!file) return;
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+            pdfMessage.textContent = "Please select a PDF file.";
+            pdfUpload.value = "";
+            return;
+        }
+
+        try {
+            pdfMessage.textContent = "Adding your PDF...";
+
+            await savePdf(file);
+            await displayPdfs();
+
+            pdfMessage.textContent = "PDF added successfully!";
+        } catch (error) {
+            pdfMessage.textContent = "Unable to save PDF.";
+            console.error(error);
+        }
+
+        pdfUpload.value = "";
+    });
+
+    async function displayPdfs() {
+
+        const pdfs = await getPdfs();
+
+        pdfList.innerHTML = "";
+
+        if (pdfs.length === 0) {
+            pdfList.textContent = "No PDFs added yet.";
+            return;
+        }
+
+        pdfs.forEach(function(pdf) {
+
+            const card = document.createElement("article");
+            card.className = "pdf-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "📄 " + pdf.name;
+
+            const details = document.createElement("p");
+            details.textContent =
+                (pdf.size / 1024 / 1024).toFixed(2) + " MB";
+
+            const actions = document.createElement("div");
+            actions.className = "pdf-actions";
+
+            const readButton = document.createElement("button");
+            readButton.textContent = "Read PDF";
+
+            readButton.addEventListener("click", function() {
+                window.location.href =
+                    "pdf-reader.html?id=" + pdf.id;
+            });
+
+            const removeButton = document.createElement("button");
+            removeButton.textContent = "Remove PDF";
+            removeButton.className = "remove-pdf";
+
+            removeButton.addEventListener("click", async function() {
+
+                if (confirm("Remove this PDF from your library?")) {
+                    try {
+                        await removePdf(pdf.id);
+                        await displayPdfs();
+
+                        pdfMessage.textContent = "PDF removed.";
+                    } catch (error) {
+                        pdfMessage.textContent = "Unable to remove PDF.";
+                    }
+                }
+            });
+
+            actions.append(readButton, removeButton);
+            card.append(title, details, actions);
+            pdfList.appendChild(card);
+        });
+    }
+
+    displayPdfs().catch(function(error) {
+        pdfMessage.textContent = "Unable to load PDF library.";
+        console.error(error);
+    });
+}
