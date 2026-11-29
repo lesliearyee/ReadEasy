@@ -135,7 +135,7 @@ if (localStorage.getItem("readEasyTheme") === "dark") {
     /* Display Current Page */
 
     function displayPage() {
-        bookContent.textContent = book.pages[currentPage];
+        displayHighlights();
 
         document.getElementById("pageNumber").textContent =
             "Page " + (currentPage + 1) + " of " + book.pages.length;
@@ -187,16 +187,225 @@ if (localStorage.getItem("readEasyTheme") === "dark") {
         this.setAttribute("aria-pressed", String(isDark));
     });
 
-    /* Save Reading Progress */
+   
+/* Save Reading Progress */
 
-    document.getElementById("bookmark").addEventListener("click", function() {
-        localStorage.setItem(progressKey, currentPage);
+document.getElementById("bookmark").addEventListener("click", function() {
+    localStorage.setItem(progressKey, currentPage);
 
-        readerMessage.textContent =
-            "Reading progress saved successfully!";
+    readerMessage.textContent =
+        "Reading progress saved successfully!";
+});
+
+/* Bookmark Page */
+
+const bookmarkButton = document.getElementById("bookmarkButton");
+const savedItemMessage = document.getElementById("savedItemMessage");
+
+if (bookmarkButton) {
+
+    bookmarkButton.addEventListener("click", function() {
+
+        const bookmarks = JSON.parse(
+            localStorage.getItem("readEasyBookmarks") || "[]"
+        );
+
+        const alreadySaved = bookmarks.some(function(item) {
+            return item.bookIndex === bookIndex &&
+                   item.page === currentPage;
+        });
+
+        if (alreadySaved) {
+            savedItemMessage.textContent =
+                "This page is already bookmarked.";
+            return;
+        }
+
+        bookmarks.push({
+            id: crypto.randomUUID(),
+            bookIndex: bookIndex,
+            title: book.title,
+            author: book.author,
+            chapter: book.chapter,
+            page: currentPage,
+            preview: book.pages[currentPage],
+            date: new Date().toISOString()
+        });
+
+        localStorage.setItem(
+            "readEasyBookmarks",
+            JSON.stringify(bookmarks)
+        );
+
+        savedItemMessage.textContent =
+            "Page " + (currentPage + 1) + " bookmarked successfully!";
+    });
+}
+
+/* Text Highlighting */
+
+const highlightButton = document.getElementById("highlightButton");
+
+let selectedHighlight = null;
+
+function getHighlights() {
+    return JSON.parse(
+        localStorage.getItem("readEasyHighlights") || "[]"
+    );
+}
+
+/* Remember Selected Text */
+
+document.addEventListener("selectionchange", function() {
+
+    const selection = window.getSelection();
+
+    if (!selection || selection.isCollapsed ||
+        selection.rangeCount === 0) return;
+
+    const range = selection.getRangeAt(0);
+
+    if (!bookContent.contains(range.startContainer) ||
+        !bookContent.contains(range.endContainer)) return;
+
+    const before = range.cloneRange();
+
+    before.selectNodeContents(bookContent);
+    before.setEnd(range.startContainer, range.startOffset);
+
+    const start = before.toString().length;
+    const selectedText = range.toString();
+
+    selectedHighlight = {
+        page: currentPage,
+        text: selectedText,
+        start: start,
+        end: start + selectedText.length
+    };
+});
+
+/* Save Highlight */
+
+if (highlightButton) {
+
+    highlightButton.addEventListener("click", function() {
+
+        if (!selectedHighlight ||
+            selectedHighlight.page !== currentPage ||
+            !selectedHighlight.text.trim()) {
+
+            savedItemMessage.textContent =
+                "Please select some text first.";
+
+            return;
+        }
+
+        const highlights = getHighlights();
+
+        const overlaps = highlights.some(function(item) {
+            return item.bookIndex === bookIndex &&
+                   item.page === currentPage &&
+                   item.start < selectedHighlight.end &&
+                   item.end > selectedHighlight.start;
+        });
+
+        if (overlaps) {
+            savedItemMessage.textContent =
+                "This text overlaps an existing highlight.";
+            return;
+        }
+
+        highlights.push({
+            id: crypto.randomUUID(),
+            bookIndex: bookIndex,
+            title: book.title,
+            author: book.author,
+            chapter: book.chapter,
+            page: currentPage,
+            text: selectedHighlight.text,
+            start: selectedHighlight.start,
+            end: selectedHighlight.end,
+            date: new Date().toISOString()
+        });
+
+        localStorage.setItem(
+            "readEasyHighlights",
+            JSON.stringify(highlights)
+        );
+
+        window.getSelection().removeAllRanges();
+
+        displayHighlights();
+
+        savedItemMessage.textContent =
+            "Highlight saved successfully!";
+    });
+}
+
+/* Display Saved Highlights */
+
+function displayHighlights() {
+
+    selectedHighlight = null;
+
+    const pageText = book.pages[currentPage];
+
+    const highlights = getHighlights()
+        .filter(function(item) {
+            return item.bookIndex === bookIndex &&
+                   item.page === currentPage;
+        })
+        .sort(function(a, b) {
+            return a.start - b.start;
+        });
+
+    bookContent.textContent = "";
+
+    let position = 0;
+
+    highlights.forEach(function(item) {
+
+        bookContent.appendChild(
+            document.createTextNode(
+                pageText.slice(position, item.start)
+            )
+        );
+
+        const mark = document.createElement("mark");
+
+        mark.className = "saved-highlight";
+
+        mark.textContent =
+            pageText.slice(item.start, item.end);
+
+        bookContent.appendChild(mark);
+
+        position = item.end;
     });
 
-    displayPage();
+    bookContent.appendChild(
+        document.createTextNode(
+            pageText.slice(position)
+        )
+    );
+}
+
+/* Open Page from Saved Items */
+
+if (params.has("page")) {
+
+    const requestedPage = Number(params.get("page"));
+
+    if (Number.isInteger(requestedPage)) {
+        currentPage = Math.max(
+            0,
+            Math.min(book.pages.length - 1, requestedPage)
+        );
+    }
+}
+
+displayPage();
+
 }
 
 /* Reading Settings */

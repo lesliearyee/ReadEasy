@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Easy - Saved Items</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="library-body">
+
+    <main class="library-container">
+
+        <h1>📖 Read Easy</h1>
+
+        <nav class="navigation">
+
+            <button onclick="location.href='library.html'">
+                My Library
+            </button>
+
+            <button onclick="location.href='saved.html'">
+                Saved Items
+            </button>
+
+            <button onclick="location.href='settings.html'">
+                Settings
+            </button>
+
+            <button onclick="location.href='index.html'">
+                Sign Out
+            </button>
+
+        </nav>
+
+        <h2>Saved Items</h2>
+
+        <p>Find your saved bookmarks and highlighted text.</p>
+
+        <section class="saved-section">
+
+            <h2>☆ Bookmarks</h2>
+
+            <div id="bookmarkList"></div>
+
+        </section>
+
+        <section class="saved-section">
+
+            <h2>🖍 Highlights</h2>
+
+            <div id="highlightList"></div>
+
+        </section>
+
+        <p id="savedMessage" role="status"></p>
+
+        <button onclick="location.href='library.html'">
+            ← Back to Library
+        </button>
+
+    </main>
+
+    <script src="saved.js"></script>
+
+</body>
+</html>

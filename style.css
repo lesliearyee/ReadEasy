@@ -511,3 +511,94 @@ input::placeholder {
         font-size: 14px;
     }
 }
+
+/* Saved Text Highlights */
+
+.saved-highlight {
+    background-color: #fde047;
+    color: #1e293b;
+    border-radius: 3px;
+    padding: 2px 0;
+}
+
+.dark-mode .saved-highlight {
+    background-color: #facc15;
+    color: #111827;
+}
+
+#bookContent {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+#bookContent::selection {
+    background-color: #93c5fd;
+    color: #1e293b;
+}
+
+/* Saved Items Page */
+
+.saved-section {
+    background-color: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.saved-card {
+    background-color: #edf2f7;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.saved-card h3 {
+    color: #234c70;
+    margin-bottom: 10px;
+}
+
+.saved-card p {
+    text-align: left;
+    line-height: 1.6;
+}
+
+.bookmark-preview {
+    background-color: white;
+    padding: 15px;
+    border-left: 4px solid #234c70;
+    border-radius: 5px;
+}
+
+.highlight-preview {
+    background-color: #fef08a;
+    color: #1e293b;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #ca8a04;
+}
+
+.saved-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.saved-actions button {
+    flex: 1 1 140px;
+}
+
+.remove-saved {
+    background-color: #b91c1c;
+}
+
+.remove-saved:hover {
+    background-color: #991b1b;
+}
+
+#savedMessage {
+    color: #166534;
+    font-weight: bold;
+    text-align: center;
+}
