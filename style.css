@@ -602,3 +602,22 @@ input::placeholder {
     font-weight: bold;
     text-align: center;
 }
+/* Book cover images */
+
+.book-cover {
+    width: 100%;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #e5e7eb;
+    border-radius: 10px;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
